@@ -1,0 +1,10 @@
+<VirtualHost *:80>
+    DocumentRoot /var/www/html/nextcloud/
+    ServerName 192.168.1.75
+
+    <Directory /var/www/html/nextcloud/>
+        Require all granted
+        AllowOverride All
+        Options FollowSymLinks MultiViews
+    </Directory>
+</VirtualHost>

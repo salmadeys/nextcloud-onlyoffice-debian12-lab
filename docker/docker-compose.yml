@@ -1,0 +1,13 @@
+services:
+  onlyoffice-docs:
+    image: onlyoffice/documentserver:latest
+    container_name: onlyoffice-docs
+    restart: always
+    ports:
+      - "${ONLYOFFICE_PORT:-8080}:80"
+    volumes:
+      - /srv/onlyoffice/data:/var/www/onlyoffice/Data
+      - /srv/onlyoffice/logs:/var/log/onlyoffice
+    environment:
+      - JWT_ENABLED=true
+      - JWT_SECRET=${JWT_SECRET}
